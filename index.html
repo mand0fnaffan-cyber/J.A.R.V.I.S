@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Armando's AI Collection • Vista, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0a0a14;
+      --card: #12121f;
+      --text: #e5e5ff;
+      --text-dim: #9b9bd1;
+      --accent: #00d4ff;
+      --accent-dark: #00a3cc;
+      --border: #1e1e3a;
+      --glow: rgba(0, 212, 255, 0.18);
+      --jarvis-glow: rgba(0, 180, 255, 0.35);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      text-align: center;
+      padding: 120px 0 90px;
+    }
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+      background: linear-gradient(90deg, #00d4ff, #7b5eff, #ff6bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      font-size: 1.35rem;
+      color: var(--text-dim);
+      max-width: 620px;
+      margin: 0 auto 3rem;
+    }
+
+    .ai-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+      padding-bottom: 120px;
+    }
+
+    .ai-card {
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .ai-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--accent);
+      box-shadow: 0 24px 48px rgba(0,212,255,0.15), 0 0 0 2px var(--glow);
+    }
+
+    .ai-header {
+      height: 180px;
+      background: linear-gradient(135deg, #0f0f20 0%, #000814 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .ai-avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 6px solid var(--card);
+      object-fit: cover;
+      box-shadow: 0 12px 40px rgba(0,212,255,0.4);
+    }
+
+    .ai-body {
+      padding: 32px 28px;
+    }
+    .ai-name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .ai-role {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .ai-description {
+      color: var(--text-dim);
+      font-size: 1rem;
+      margin-bottom: 1.6rem;
+      min-height: 6em;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1.8rem;
+    }
+    .tag {
+      background: rgba(0,212,255,0.12);
+      color: #80eaff;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), #7b5eff);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, #00a3cc, #5a3ee0);
+      transform: scale(1.04);
+      box-shadow: 0 8px 24px var(--glow);
+    }
+
+    /* Special JARVIS hover glow */
+    .jarvis-card:hover {
+      box-shadow: 0 24px 48px rgba(0,212,255,0.25), 0 0 40px var(--jarvis-glow) inset;
+      border-color: #00b7ff;
+      background: linear-gradient(135deg, #12121f, #0a1a2a);
+    }
+
+    footer {
+      text-align: center;
+      padding: 80px 0 50px;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 2.8rem; }
+      header { padding: 90px 0 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Armando's AI Collection</h1>
+      <p class="subtitle">Custom agents & chat interfaces built with Grok, Poe, Claude, ChatGPT, Base44 & more — from Vista, California</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ai-grid">
+
+      <!-- J.A.R.V.I.S - Featured first -->
+      <div class="ai-card jarvis-card">
+        <div class="ai-header">
+          <img src="https://wallpapers.com/images/hd/iron-man-jarvis-desktop-353i9mfou5bdnzum.jpg" alt="J.A.R.V.I.S Holographic Core" class="ai-avatar">
+        </div>
+        <div class="ai-body">
+          <h2 class="ai-name">J.A.R.V.I.S</h2>
+          <div class="ai-role">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+          
+          <p class="ai-description">
+            Your loyal personal AI assistant powered by Base44 and inspired by Stark Industries. 
+            Greets you with: "Good day, Sir. I am J.A.R.V.I.S., your personal artificial intelligence system. All systems are fully operational and at your disposal. How may I be of assistance today?"
+            Features holographic interface, system status (Core: ONLINE, Power: ARC REACTOR), chat-based assistance for tasks, reminders, conversations, and more.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Personal Assistant</span>
+            <span class="tag">Stark Tech</span>
+            <span class="tag">Base44</span>
+            <span class="tag">Holographic</span>
+          </div>
+
+          <a href="https://lush-jarvis-ai-core.base44.app/" class="btn" target="_blank">Good day, Sir. Engage J.A.R.V.I.S →</a>
+        </div>
+      </div>
+
+      <!-- Example: Keep or replace with your other AIs -->
+      <div class="ai-card">
+        <div class="ai-header">
+          <img src="https://thumbs.dreamstime.com/b/cyberpunk-anime-character-portrait-glowing-pink-visor-glitch-symmetrical-digital-futuristic-girl-wearing-luminous-429234447.jpg" alt="Neon Cyberpunk AI Avatar" class="ai-avatar">
+        </div>
+        <div class="ai-body">
+          <h2 class="ai-name">NeonRogue</h2>
+          <div class="ai-role">Cyberpunk Strategist & Night City Oracle</div>
+          <p class="ai-description">
+            Street-smart agent for dystopian roleplay, heist planning, cyber-implants ideas, and savage takes on corpo culture. Built for maximum edge.
+          </p>
+          <div class="tags">
+            <span class="tag">Cyberpunk</span>
+            <span class="tag">RPG</span>
+            <span class="tag">Strategy</span>
+          </div>
+          <a href="https://poe.com/NeonRogue-Armando" class="btn" target="_blank">Enter the Grid →</a>
+        </div>
+      </div>
+
+      <!-- Add more of your other AIs here as .ai-card blocks -->
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Curated by Armando • Vista, California • February 2026 • Powered by curiosity, caffeine & APIs</p>
+  </footer>
+
+</body>
+</html>
